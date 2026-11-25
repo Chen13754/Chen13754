@@ -1,65 +1,67 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
-import { gzipSync } from "node:zlib";
 
 const output = resolve("dist");
-const manifest = JSON.parse(
-  readFileSync(resolve(output, ".vite/manifest.json"), "utf8"),
+const base = "/Chen13754/";
+const origin = "https://chen13754.github.io";
+const pages = new Map(
+  ["index.html", "cv/index.html"].map((file) => [
+    file,
+    readFileSync(resolve(output, file), "utf8"),
+  ]),
 );
-function pageAssets(entry) {
-  const files = new Set();
-  const visited = new Set();
-  const visit = (key) => {
-    if (visited.has(key)) return;
-    visited.add(key);
-    const chunk = manifest[key];
-    assert(chunk, `Missing build entry: ${key}`);
-    files.add(chunk.file);
-    (chunk.css ?? []).forEach((file) => files.add(file));
-    (chunk.imports ?? []).forEach(visit);
-  };
-  visit(entry);
-  return [...files];
+
+for (const [file, html] of pages) {
+  const pageUrl = new URL(base + file, origin);
+  assert.match(html, /<main\b/i, `${file} needs a main landmark`);
+  assert.match(html, /<h1\b/i, `${file} needs a page heading`);
+  assert.doesNotMatch(html, /<script\b/i, `${file} must work without scripts`);
+  assert(!html.includes("%BASE_URL%"), `Unresolved base URL in ${file}`);
+
+  for (const [, reference] of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+    if (/^[a-z][a-z0-9+.-]*:/i.test(reference)) continue;
+
+    const url = new URL(reference, pageUrl);
+    assert(
+      url.pathname.startsWith(base),
+      `Invalid Pages URL in ${file}: ${reference}`,
+    );
+
+    const path = url.pathname.endsWith("/")
+      ? `${url.pathname}index.html`
+      : url.pathname;
+    const target = decodeURIComponent(path.slice(base.length));
+    assert(
+      statSync(resolve(output, target)).isFile(),
+      `Missing file: ${target}`,
+    );
+
+    if (url.hash) {
+      const anchor = decodeURIComponent(url.hash.slice(1));
+      assert(
+        pages.get(target)?.includes(`id="${anchor}"`),
+        `Missing anchor: ${reference}`,
+      );
+    }
+  }
 }
 
-const metrics = {};
-for (const [page, entry] of [
-  ["home", "index.html"],
-  ["cv", "cv/index.html"],
-]) {
-  const html = readFileSync(resolve(output, entry), "utf8");
+for (const id of ["home", "about", "research", "journey", "contact"]) {
   assert(
-    !html.includes("/node_modules/"),
-    "Source font paths must be rewritten for production",
+    pages.get("cv/index.html").includes(`id="${id}"`),
+    `Missing legacy CV anchor #${id}`,
   );
-  for (const [, asset] of html.matchAll(
-    /(?:href|src)="(\/Chen13754\/[^"#]+)"/g,
-  )) {
-    readFileSync(resolve(output, asset.slice("/Chen13754/".length)));
-  }
-  const files = pageAssets(entry).filter((file) => file.endsWith(".js"));
-  const buffers = files.map((file) => readFileSync(resolve(output, file)));
-  metrics[page] = {
-    files,
-    bytes: buffers.reduce((sum, buffer) => sum + buffer.length, 0),
-    gzipBytes: buffers.reduce(
-      (sum, buffer) => sum + gzipSync(buffer).length,
-      0,
-    ),
-  };
-  if (page === "home") {
-    assert(
-      !files.includes(manifest["cv/index.html"].file),
-      "Homepage must not download the CV entry",
-    );
-    assert(
-      !buffers.some((buffer) => buffer.includes("Agent-Guided Real-to-Sim")),
-      "CV research data must stay out of the homepage bundle",
-    );
-  }
 }
-console.log(
-  "Production entries, assets, font preloads and page separation verified.",
+
+const pdf = "documents/yuyang-chen-cv.pdf";
+assert(
+  readFileSync(resolve(output, pdf)).equals(
+    readFileSync(resolve("public", pdf)),
+  ),
+  "The built CV PDF must match the public source PDF",
 );
-console.log(JSON.stringify(metrics, null, 2));
+
+console.log(
+  "Static pages, internal links, legacy CV anchors, and CV PDF verified.",
+);

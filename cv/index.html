@@ -1,47 +1,215 @@
 <!doctype html>
-<html lang="en" data-page="cv">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#faf7f2" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Yuyang Chen’s CV — research, education, honors, and interests. Data Science and Technology undergraduate at HKUST."
+      content="Yuyang Chen’s curriculum vitae, including education, research experience, and honors."
     />
-    <meta property="og:title" content="Yuyang Chen · CV" />
+    <meta property="og:title" content="Curriculum Vitae · Yuyang Chen" />
     <meta
       property="og:description"
-      content="A research garden: education, research, learning, and a little imagination."
+      content="Education, research experience, and honors of Yuyang Chen."
     />
     <meta property="og:type" content="website" />
     <meta
       property="og:url"
       content="https://chen13754.github.io/Chen13754/cv/"
     />
-    <meta
-      property="og:image"
-      content="https://chen13754.github.io/Chen13754/images/avatar.jpg"
-    />
+    <link rel="canonical" href="https://chen13754.github.io/Chen13754/cv/" />
     <link rel="icon" href="%BASE_URL%images/avatar.jpg" type="image/jpeg" />
-    <link
-      rel="preload"
-      href="/node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link rel="preload" href="%BASE_URL%images/avatar.jpg" as="image" />
-    <title>Yuyang Chen · CV</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <title>Curriculum Vitae · Yuyang Chen</title>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/cv.tsx"></script>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="site-name" href="%BASE_URL%">Yuyang Chen</a>
+        <nav aria-label="Main">
+          <a href="#research">Research</a>
+          <a href="#education">Education</a>
+          <a href="%BASE_URL%cv/" aria-current="page">CV</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container cv" id="main" tabindex="-1">
+      <section class="intro" id="home" aria-labelledby="cv-title">
+        <div>
+          <h1 id="cv-title">Curriculum Vitae</h1>
+          <p class="affiliation" id="about">Yuyang Chen · HKUST</p>
+        </div>
+        <address
+          class="profile-links"
+          id="contact"
+          aria-label="Contact and links"
+        >
+          <a href="mailto:ychenli@connect.ust.hk">ychenli@connect.ust.hk</a>
+          <a href="https://github.com/Chen13754">GitHub</a>
+          <a href="%BASE_URL%documents/yuyang-chen-cv.pdf" download>
+            Download CV (PDF)
+          </a>
+        </address>
+      </section>
+
+      <section class="content-section" id="education" aria-labelledby="journey">
+        <h2 id="journey">Education</h2>
+        <article class="entry">
+          <div class="entry-heading">
+            <h3>Hong Kong University of Science and Technology</h3>
+            <p class="date">Sep 2023–Jun 2027 (expected)</p>
+          </div>
+          <p class="entry-meta">B.Sc. in Data Science and Technology</p>
+          <p>CGA 3.8 / 4.3 · Major GPA 3.97 / 4.3</p>
+          <details id="courses-hkust">
+            <summary>Selected HKUST coursework</summary>
+            <ul>
+              <li>Honors Mathematical Analysis (A)</li>
+              <li>Honors Probability (A+)</li>
+              <li>Statistical Inference (A)</li>
+              <li>Bayesian Statistics (A)</li>
+              <li>Statistical Machine Learning (A−)</li>
+              <li>Programming with C++ (A+)</li>
+              <li>
+                Honors Discrete Mathematical Tools for Computer Science (A)
+              </li>
+              <li>Multivariable Calculus (A+)</li>
+              <li>Linear Algebra (A)</li>
+              <li>Exploring Artificial Intelligence (A)</li>
+            </ul>
+          </details>
+        </article>
+        <article class="entry">
+          <div class="entry-heading">
+            <h3>Technical University of Munich</h3>
+            <p class="date">Mar–Aug 2026</p>
+          </div>
+          <p class="entry-meta">Exchange program</p>
+          <details id="courses-tum">
+            <summary>Selected TUM coursework</summary>
+            <ul>
+              <li>Causal Inference in Time Series</li>
+              <li>Deep Generative Models</li>
+              <li>Introduction to Deep Learning</li>
+              <li>Applied Regression</li>
+            </ul>
+          </details>
+        </article>
+      </section>
+
+      <section
+        class="content-section"
+        id="research"
+        aria-labelledby="research-title"
+      >
+        <h2 id="research-title">Research Experience</h2>
+        <article class="entry" id="research-real-to-sim">
+          <div class="entry-heading">
+            <h3>Agent-Guided Real-to-Sim and World-Model Evaluation</h3>
+            <p class="date">2026–present</p>
+          </div>
+          <p class="entry-meta">Final-year project · Advised by Song Guo</p>
+          <ul>
+            <li>
+              Exploring feedback-driven coding agents for Franka real-to-sim
+              reconstruction, with validation beyond the demonstrations used for
+              calibration.
+            </li>
+            <li>
+              Planned work includes building a MuJoCo and Blender pipeline,
+              comparing agent-guided calibration with manual configuration and
+              numerical search, and evaluating video world models against
+              held-out robot recordings.
+            </li>
+          </ul>
+        </article>
+        <article class="entry" id="research-multimodal">
+          <div class="entry-heading">
+            <h3>
+              Multimodal Behavior Monitoring and Personalized Intervention
+            </h3>
+            <p class="date">2025–2026</p>
+          </div>
+          <p class="entry-meta">
+            Undergraduate research · Advised by Xiaomin Ouyang
+          </p>
+          <ul>
+            <li>
+              Helped set up wearable IMU and camera data collection, and
+              collected and organized paired recordings.
+            </li>
+            <li>
+              Proposed aligning IMU-derived wrist motion with video trajectories
+              and ran qualitative tests of Depth Anything V2 on project videos
+              to assess depth-aware wrist tracking.
+            </li>
+          </ul>
+        </article>
+        <article class="entry" id="research-random-walks">
+          <div class="entry-heading">
+            <h3>Random Walks and Percolation on Graphs</h3>
+            <p class="date">2023–2024</p>
+          </div>
+          <p class="entry-meta">
+            Guided reading · Advised by Maximilian Alexander Nitzschner
+          </p>
+          <ul>
+            <li>
+              Studied recurrence, transience, hitting times, stationary
+              distributions, and asymptotic behavior on different graphs.
+            </li>
+            <li>
+              Wrote a summary report covering key definitions, results, proof
+              ideas, and examples from the literature.
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <section
+        class="content-section"
+        id="honors"
+        aria-labelledby="honors-title"
+      >
+        <h2 id="honors-title">Honors and Awards</h2>
+        <article class="entry">
+          <div class="entry-heading">
+            <h3>Dean’s List</h3>
+            <p class="date">2024–2026</p>
+          </div>
+          <p class="entry-meta">
+            School of Science and School of Engineering · Fall and spring
+            semesters
+          </p>
+        </article>
+        <article class="entry">
+          <div class="entry-heading">
+            <h3>S.S. Chern Class Scholarship</h3>
+            <p class="date">2024–present</p>
+          </div>
+          <p class="entry-meta">Department of Mathematics · HKUST</p>
+        </article>
+        <article class="entry">
+          <div class="entry-heading">
+            <h3>University Scholarship</h3>
+            <p class="date">2025–present</p>
+          </div>
+          <p class="entry-meta">
+            Scholarship for Continuing Undergraduate Students · HKUST
+          </p>
+        </article>
+      </section>
+
+      <section
+        class="content-section"
+        id="skills"
+        aria-labelledby="skills-title"
+      >
+        <h2 id="skills-title">Technical Skills</h2>
+        <p>Python, C++, PyTorch, TensorFlow, NumPy, Git, Linux, and LaTeX.</p>
+      </section>
+    </main>
   </body>
 </html>

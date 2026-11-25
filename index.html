@@ -2,43 +2,135 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#faf7f2" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Yuyang Chen — Data Science and Technology undergraduate at HKUST. Exploring embodied intelligence, generative models, and the mathematics behind intelligent systems."
+      content="Yuyang Chen, an undergraduate at HKUST interested in embodied intelligence, generative models, and learning and reasoning."
     />
-    <meta property="og:title" content="Yuyang Chen · A Research Garden" />
+    <meta property="og:title" content="Yuyang Chen" />
     <meta
       property="og:description"
-      content="A curious mind, between theory and possibility. Research, learning, and a little imagination."
+      content="Research and education of Yuyang Chen, a Data Science and Technology undergraduate at HKUST."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://chen13754.github.io/Chen13754/" />
-    <meta
-      property="og:image"
-      content="https://chen13754.github.io/Chen13754/images/avatar.jpg"
-    />
+    <link rel="canonical" href="https://chen13754.github.io/Chen13754/" />
     <link rel="icon" href="%BASE_URL%images/avatar.jpg" type="image/jpeg" />
-    <link
-      rel="preload"
-      href="/node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link rel="preload" href="%BASE_URL%images/avatar.jpg" as="image" />
-    <title>Yuyang Chen · A Research Garden</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <title>Yuyang Chen</title>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="site-name" href="%BASE_URL%" aria-current="page"
+          >Yuyang Chen</a
+        >
+        <nav aria-label="Main">
+          <a href="#research">Research</a>
+          <a href="#education">Education</a>
+          <a href="%BASE_URL%cv/">CV</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" id="main" tabindex="-1">
+      <section class="intro" id="home" aria-labelledby="name">
+        <div>
+          <h1 id="name">Yuyang Chen</h1>
+          <p class="affiliation">Undergraduate at HKUST</p>
+          <p class="bio">
+            I study Data Science and Technology at the Hong Kong University of
+            Science and Technology. My research interests include embodied
+            intelligence, generative models, and how models learn and reason.
+          </p>
+        </div>
+        <address class="profile-links" aria-label="Contact and links">
+          <a href="mailto:ychenli@connect.ust.hk">ychenli@connect.ust.hk</a>
+          <a href="https://github.com/Chen13754">GitHub</a>
+          <a href="%BASE_URL%documents/yuyang-chen-cv.pdf">CV (PDF)</a>
+        </address>
+      </section>
+
+      <section
+        class="content-section"
+        id="research"
+        aria-labelledby="research-title"
+      >
+        <h2 id="research-title">Research</h2>
+        <article class="entry">
+          <div class="entry-heading">
+            <h3>
+              <a href="%BASE_URL%cv/#research-real-to-sim">
+                Agent-Guided Real-to-Sim and World-Model Evaluation
+              </a>
+            </h3>
+            <p class="date">2026–present</p>
+          </div>
+          <p class="entry-meta">Final-year project · Advised by Song Guo</p>
+          <p>
+            Exploring feedback-driven agents for reconstructing robot
+            environments in simulation and evaluating them on data held out from
+            calibration.
+          </p>
+        </article>
+        <article class="entry">
+          <div class="entry-heading">
+            <h3>
+              <a href="%BASE_URL%cv/#research-multimodal">
+                Multimodal Behavior Monitoring and Personalized Intervention
+              </a>
+            </h3>
+            <p class="date">2025–2026</p>
+          </div>
+          <p class="entry-meta">
+            Undergraduate research · Advised by Xiaomin Ouyang
+          </p>
+          <p>
+            Helped collect paired wrist-motion and video data and explored depth
+            estimation for tracking wrist motion from video.
+          </p>
+        </article>
+        <article class="entry">
+          <div class="entry-heading">
+            <h3>
+              <a href="%BASE_URL%cv/#research-random-walks">
+                Random Walks and Percolation on Graphs
+              </a>
+            </h3>
+            <p class="date">2023–2024</p>
+          </div>
+          <p class="entry-meta">
+            Guided reading · Advised by Maximilian Alexander Nitzschner
+          </p>
+          <p>
+            Studied random walks and percolation on graphs and wrote a report
+            summarizing key results and proof ideas.
+          </p>
+        </article>
+      </section>
+
+      <section
+        class="content-section"
+        id="education"
+        aria-labelledby="education-title"
+      >
+        <h2 id="education-title">Education</h2>
+        <article class="entry">
+          <div class="entry-heading">
+            <h3>Hong Kong University of Science and Technology</h3>
+            <p class="date">2023–2027 (expected)</p>
+          </div>
+          <p class="entry-meta">B.Sc. in Data Science and Technology</p>
+        </article>
+        <article class="entry">
+          <div class="entry-heading">
+            <h3>Technical University of Munich</h3>
+            <p class="date">Mar–Aug 2026</p>
+          </div>
+          <p class="entry-meta">Exchange program</p>
+        </article>
+      </section>
+    </main>
   </body>
 </html>
